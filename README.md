@@ -92,9 +92,8 @@ hub's radio reaching that room. HA reaches the ESP over Wi-Fi instead. A board
 used only as a repeater still needs to hear the upstream transmitter, so its
 placement matters.
 
-In the test installation, the existing sunrise/sunset automation now uses the
-office and lounge ESP controls. This was an owner-approved move to experimental
-daily use, not a claim that every delivery issue has been solved. HA owns the
+Home Assistant automations can call the ESP controls. That is experimental use,
+not a claim that every delivery issue has been solved. HA owns the
 schedule; the ESP owns the RF transmission and its bounded extra bursts.
 Schedules in the Norman phone app must be disabled separately to avoid competing
 commands. Removing the hub also means losing its app-based control and schedules.
