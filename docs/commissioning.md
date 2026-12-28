@@ -185,12 +185,10 @@ The native `rf_targets_status` response also reports `automatic_repeats`,
 since boot). The HA command still responds after the first burst; it doesn't
 wait for the later bursts or obtain motor feedback.
 
-The office/lounge sunrise/sunset automation in the test installation now uses
-the local ESP room covers, at the owner's request. Its original sun triggers
-are retained, with the lounge action five seconds after the office action
-completes. That gap isn't a demonstrated reception fix. The earlier hub-based
-configuration is backed up, and phone-app schedules were not changed.
-Other installations must use their own verified cover IDs and schedule choices.
+Automations must use your own verified cover IDs and schedule choices. Back up
+any earlier hub-based automation first, and disable phone-app schedules that
+would conflict. A short gap between two rooms' actions isn't a demonstrated
+reception fix.
 
 ### Explicit identical-command repeat
 
@@ -221,8 +219,7 @@ code is unacceptable. Autonomous relay retains its exact-frame duplicate cache:
 a repeated local packet is not promised another forwarding burst at every bridge.
 Observe actual movement and restore the starting state. HA room covers do not
 automatically call this action; firmware 0.10.0 owns the background repeat policy
-above. Long-term unattended delivery remains unqualified, despite the owner's
-decision to begin using the direct ESP schedules.
+above. Long-term unattended delivery remains unqualified.
 
 ### Passive Wi-Fi logs
 

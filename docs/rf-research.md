@@ -50,8 +50,7 @@ Direct test pairs called only ESPHome actions, not Norman hub services.
 Original hub/repeaters were still powered and could have forwarded those
 signals. Each room has one successful combined close/open pass at this
 placement, not an isolated ESP-only or long-term reliability qualification.
-The owner is retaining the hub and original repeaters for normal operation;
-exclusive RF-path isolation is deferred rather than reported as a pass.
+Exclusive RF-path isolation is deferred rather than reported as a pass.
 
 Four bounded30-second R1 Pluto recordings captured their intended command
 windows but decoded no valid Norman frames. The sample-rate and LO readbacks
@@ -296,8 +295,8 @@ and two room covers. Separate room close/open checks passed again, but subsequen
 combined and sequential-room runs missed sections. In the sequential run, with
 a five-second gap after the office burst, HA completed both actions while the
 cameras showed office4/5 and lounge2/4 closed. Open restored the lounge but left
-two office sections closed; individual Opens restored them. The schedule was
-not migrated or enabled. The HA position is still an assumed command intent.
+two office sections closed; individual Opens restored them. The HA position is
+still an assumed command intent.
 
 At the owner's request,0.9.1 adds explicit repeats of the most recent completed
 local command. These are separate100-copy bursts using the original frames,
@@ -376,13 +375,8 @@ with no cached command. Re-enabling did not revive it; the policy was returned
 to ON for normal use. The unit tests cover expiry, busy-radio deferral,
 counter/profile conflicts, shared manual budget and clock wrap.
 
-The owner also explicitly requested moving sunrise/sunset off hold. The
-existing HA automation now uses local office/lounge RF room controls and is
-enabled, with the same sun triggers and a five-second gap after the office
-action. Both branches passed isolated HA execution tests with fake cover
-services on the pinned and cached-latest test environments; the saved live
-configuration and enabled state were then read back. The physical tests above
-exercise the real covers, not a naturally occurring sunrise or sunset.
-The prior automation is backed up; phone-app schedules were not changed.
-This is experimental daily use at the owner's request, not a new claim of
-reliable unattended or isolated ESP-only operation.
+A sun-triggered HA automation that calls the RF room controls passed isolated
+HA execution tests with fake cover services on the pinned and cached-latest
+test environments. The physical tests above exercise the real covers, not a
+naturally occurring sunrise or sunset. This is not a new claim of reliable
+unattended or isolated ESP-only operation.
