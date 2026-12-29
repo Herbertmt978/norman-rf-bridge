@@ -13,15 +13,14 @@ Fit the radio antenna before powering the board. Follow the [wiring guide](wirin
 install the firmware, provision Wi-Fi and add the discovered device to HA's
 ESPHome integration. Keep your existing Norman controller working.
 
-Install the matching **Norman 0.5.0b2 candidate** from the
-[integration's main branch](https://github.com/Herbertmt978/Norman-HA-Integration/tree/main).
-[PR18](https://github.com/Herbertmt978/Norman-HA-Integration/pull/18)
-was merged on 12 September 2026. As of 13 September, the normal HACS release is
-still v0.4.1 and does not contain this flow.
-For a manual candidate install, back up your existing integration folder, copy
-main's `custom_components/norman_gen1` directory into HA's
-`config/custom_components/norman_gen1`, and restart HA. A subsequent HACS update
-can replace a manual candidate, so check the installed version before learning.
+Install **Norman 0.5.0 or later** from the Home Assistant Marketplace (HACS
+before Home Assistant 2026.11), following the
+[integration's installation steps](https://github.com/Herbertmt978/Norman-HA-Integration#installation).
+Firmware 0.12.0 and later needs Norman **0.5.1b1 or later**, which is a
+pre-release. In the Marketplace, open Norman, select **Include pre-releases**
+from its three-dot menu and install the update. In HACS, select **Redownload**,
+then **Need a different version?**. Restart HA after either, and check the
+installed version before learning.
 
 In Settings → Devices & services → Add integration, choose Norman, then
 **ESPHome RF bridge**. Select the adopted bridge. The profile-management menu
