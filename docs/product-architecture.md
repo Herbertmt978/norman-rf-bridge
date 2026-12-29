@@ -33,7 +33,9 @@ Protocol4 adds `rf_room_command`, which replies on acceptance with a sequence
 and expected duration, plus status sequence fields. Camera trials found the
 bridge-paced room missed a panel that separate commands moved, so HA sends
 sections separately and uses the sequence fields only to confirm a command
-whose reply was lost. A newer direct command preempts a running repeat. An individual command
+whose reply was lost. From 0.12.3 the status also names the request that the
+last accepted command came from, because every client's commands share one
+sequence. A newer direct command preempts a running repeat. An individual command
 uses the batch path with one target. A storage failure consumes any earlier reservations
 without transmission or rewind. Batch failure makes all selected states uncertain.
 This copy count follows the locally successful burst test; the

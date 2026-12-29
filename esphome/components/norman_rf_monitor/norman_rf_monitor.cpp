@@ -491,15 +491,15 @@ bool NormanRfMonitor::start_burst_(const norman_rf::Frame &frame, int channel, i
 
 bool NormanRfMonitor::transmit_targets(const std::vector<int32_t> &slots,
                                      const std::vector<int32_t> &positions,
-                                     const std::vector<std::string> &identities) {
+                                     const std::vector<std::string> &identities,
+                                     const std::string &request_id) {
   preempt_repeat_();
   command_repeat_.clear();
   if (!can_transmit_()) return false;
   BatchFrames frames{};
   if (!prepare_target_batch(panels_, slots, positions, identities, frames)) return false;
   if (!start_bursts_(frames, slots.size(), 15, 100, false)) return false;
-  ++command_sequence_;
-  command_result_ = "command_active";
+  command_record_.accepted(request_id);
   command_repeat_.remember(slots, positions, identities, frames, panels_, millis());
   last_command_.mark(millis_64());
   const auto &first = panels_[slots[0]];
@@ -577,8 +577,14 @@ bool NormanRfMonitor::transmit_targets_json(const std::string &request, bool rep
   }
   if (request.size() > 2048 || !can_transmit_()) return false;
   return json::parse_json(request, [this, repeat](JsonObject root) -> bool {
-    if (root.size() != 3 || !root["slots"].is<JsonArray>() || !root["positions"].is<JsonArray>() ||
-        !root["profile_ids"].is<JsonArray>()) return false;
+    // Optional, and only for a new command: a repeat keeps the original's record.
+    std::string request_id;
+    if (!repeat && root["request_id"].is<const char *>()) {
+      request_id = root["request_id"].as<const char *>();
+      if (!valid_request_id(request_id)) return false;
+    }
+    if (root.size() != (request_id.empty() ? 3U : 4U) || !root["slots"].is<JsonArray>() ||
+        !root["positions"].is<JsonArray>() || !root["profile_ids"].is<JsonArray>()) return false;
     const auto slots = root["slots"].as<JsonArray>();
     const auto positions = root["positions"].as<JsonArray>();
     const auto identities = root["profile_ids"].as<JsonArray>();
@@ -591,7 +597,7 @@ bool NormanRfMonitor::transmit_targets_json(const std::string &request, bool rep
       s.push_back(slots[i].as<int32_t>()); p.push_back(positions[i].as<int32_t>());
       ids.emplace_back(identities[i].as<const char *>());
     }
-    return repeat ? repeat_targets(s, p, ids) : transmit_targets(s, p, ids);
+    return repeat ? repeat_targets(s, p, ids) : transmit_targets(s, p, ids, request_id);
   });
 }
 
@@ -664,8 +670,7 @@ void NormanRfMonitor::finish_test_(const char *status) {
     command_success_ = std::string(status) == "complete_not_acknowledged";
     command_repeat_.completed(millis(), command_success_);
     if (!tx_is_repeat_) {
-      completed_sequence_ = command_sequence_;
-      command_result_ = status;
+      command_record_.completed(status);
     }
   }
   if (std::string(status) != "complete_not_acknowledged") {

@@ -1,7 +1,7 @@
 substitutions:
   device_name: norman-rf-bridge
   friendly_name: Norman RF Bridge
-  project_version: 0.12.2-experimental
+  project_version: 0.12.3-experimental
 
 esphome:
   name: ${device_name}
@@ -136,6 +136,7 @@ api:
               root["command_active"] = id(rf_monitor).original_command_active();
               root["command_sequence"] = id(rf_monitor).command_sequence();
               root["completed_sequence"] = id(rf_monitor).completed_sequence();
+              root["command_request_id"] = id(rf_monitor).command_request_id();
               root["command_result"] = id(rf_monitor).command_result();
               root["batch_capacity"] = 8;
               root["automatic_repeats"] = id(rf_monitor).automatic_repeats();

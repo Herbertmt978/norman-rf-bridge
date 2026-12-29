@@ -16,11 +16,8 @@ ESPHome integration. Keep your existing Norman controller working.
 Install **Norman 0.5.0 or later** from the Home Assistant Marketplace (HACS
 before Home Assistant 2026.11), following the
 [integration's installation steps](https://github.com/Herbertmt978/Norman-HA-Integration#installation).
-Firmware 0.12.0 and later needs Norman **0.5.1b1 or later**, which is a
-pre-release. In the Marketplace, open Norman, select **Include pre-releases**
-from its three-dot menu and install the update. In HACS, select **Redownload**,
-then **Need a different version?**. Restart HA after either, and check the
-installed version before learning.
+Firmware 0.12.0 and later needs Norman **0.5.1 or later**. Restart HA after
+installing or updating, and check the installed version before learning.
 
 In Settings → Devices & services → Add integration, choose Norman, then
 **ESPHome RF bridge**. Select the adopted bridge. The profile-management menu
