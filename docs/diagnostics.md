@@ -256,4 +256,17 @@ without an ID are still accepted. The RF schedule, packets and counters are
 unchanged.
 
 Nine native suites, the completion probe harness and the pinned ESPHome 2026.4.1
-build passed. This version has not yet been run on a bridge or tried on shutters.
+build passed.
+
+On 29 December 2026 one bridge was updated from 0.12.2 over the air. Every target
+and counter was preserved, and `command_request_id` was reported as empty. On
+30 December a five-section room was closed and then opened from HA, using Norman
+v0.5.1b3, which sends no ID. All ten commands completed without a transmitter
+fault, and each section's counter advanced by one per command.
+
+The owner watched the close. Four sections moved and the fifth stayed open; its
+battery read 14% on the hub. The hub recorded the same four sections moving on
+the open. The low battery is the likely cause, but the section has not been
+retested with a charged one, so this is not recorded as a full pass.
+
+No command with a `request_id` has been sent to a real bridge yet.
