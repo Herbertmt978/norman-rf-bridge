@@ -269,4 +269,8 @@ battery read 14% on the hub. The hub recorded the same four sections moving on
 the open. The low battery is the likely cause, but the section has not been
 retested with a charged one, so this is not recorded as a full pass.
 
+Two more bridges were updated from 0.12.2 on 30 December. Both kept all 14 targets
+and both relay profiles, every counter was unchanged, and `command_request_id` was
+reported as empty. No shutter command has been sent through either since.
+
 No command with a `request_id` has been sent to a real bridge yet.
