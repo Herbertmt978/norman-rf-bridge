@@ -206,7 +206,7 @@ direct command stops the repeat and takes the radio without the 250 ms cooldown,
 reported as `repeat_preempted` rather than a transmitter fault.
 
 `rf_targets_command` still waits up to 8 s, so multi-target batches must use
-`rf_room_command`. HA v0.5.0 rejects protocol 4 status: use v0.5.1b1 or later.
+`rf_room_command`. HA v0.5.0 rejects protocol 4 status: use v0.5.1 or later.
 
 Camera trials on 13 October 2026 (downstairs bridge, lounge, repeats on): the
 bridge-paced room missed panel 2 on its first pass five times out of five, with
@@ -233,3 +233,44 @@ and counter preserved, and set to High. After a power cycle that cleared a
 degraded Wi-Fi state on the downstairs bridge, two camera-checked lounge room
 actions at High moved all eight panels. The power cycle and power change happened
 together, so the improvement is not attributed to power alone.
+
+## Request IDs (0.12.3-experimental)
+
+`rf_targets_command` and `rf_room_command` accept an optional `request_id` in
+`targets_json`. The bridge keeps the ID of the last command it accepted, and
+`rf_targets_status` reports it as `command_request_id` beside `command_sequence`,
+`completed_sequence` and `command_result`. It is empty after boot, and after a
+command sent without an ID, such as one from an **RF open** button. Automatic and
+manual repeats don't change it, and `rf_targets_repeat` doesn't accept one.
+
+The ID answers a question the sequence can't: whose command ran. Every client's
+commands share one sequence. If HA's section was refused because another client's
+command had the radio, that command took the number HA was expecting, and HA could
+record the refused section as sent. Returning the sequence in the action's reply
+would not have fixed this, because HA's ESPHome integration discards the reply data
+of a rejected action.
+
+The protocol version stays at 4. Integration versions that don't use the ID, which
+include v0.5.1, work with this firmware as before but keep that limit. Commands
+without an ID are still accepted. The RF schedule, packets and counters are
+unchanged.
+
+Nine native suites, the completion probe harness and the pinned ESPHome 2026.4.1
+build passed.
+
+On 29 December 2026 one bridge was updated from 0.12.2 over the air. Every target
+and counter was preserved, and `command_request_id` was reported as empty. On
+30 December a five-section room was closed and then opened from HA, using Norman
+v0.5.1b3, which sends no ID. All ten commands completed without a transmitter
+fault, and each section's counter advanced by one per command.
+
+The owner watched the close. Four sections moved and the fifth stayed open; its
+battery read 14% on the hub. The hub recorded the same four sections moving on
+the open. The low battery is the likely cause, but the section has not been
+retested with a charged one, so this is not recorded as a full pass.
+
+Two more bridges were updated from 0.12.2 on 30 December. Both kept all 14 targets
+and both relay profiles, every counter was unchanged, and `command_request_id` was
+reported as empty. No shutter command has been sent through either since.
+
+No command with a `request_id` has been sent to a real bridge yet.

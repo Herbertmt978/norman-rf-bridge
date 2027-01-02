@@ -68,8 +68,10 @@ onboard LED Identify button. Version **0.11.4-experimental** adds an optional
 Bluetooth scan pause during RF, a fault-time radio register snapshot and a
 fresh status read that prevents a false transmitter abort. Version
 **0.12.2-experimental** adds a capped **RF transmit power** setting and protocol 4
-status that lets HA confirm a command whose reply was lost. See [the diagnostic
-entity guide](docs/diagnostics.md).
+status that lets HA confirm a command whose reply was lost. Version
+**0.12.3-experimental** records which request that command came from, so a Norman
+version that uses it can tell its own command from another client's. See [the
+diagnostic entity guide](docs/diagnostics.md).
 You can add supported sensors on spare pins once power and pin conflicts are
 checked. The external radio is for Norman RF; it isn't a Wi-Fi adapter or a
 general-purpose packet sniffer.

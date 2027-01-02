@@ -11,6 +11,7 @@
 #include "received_command.h"
 #include "target_batch.h"
 #include "command_repeat.h"
+#include "command_record.h"
 #include "learning_session.h"
 #include "diagnostics.h"
 #include "ble_scan_pause.h"
@@ -62,7 +63,7 @@ class NormanRfMonitor : public Component,
   bool configure_target_endpoint(int slot, int position, const std::string &frame);
   bool transmit_target(int slot, int position, const std::string &expected_profile);
   bool transmit_targets(const std::vector<int32_t> &slots, const std::vector<int32_t> &positions,
-                        const std::vector<std::string> &identities);
+                        const std::vector<std::string> &identities, const std::string &request_id = "");
   bool transmit_targets_json(const std::string &request, bool repeat = false);
   bool repeat_targets(const std::vector<int32_t> &slots, const std::vector<int32_t> &positions,
                       const std::vector<std::string> &identities);
@@ -87,9 +88,10 @@ class NormanRfMonitor : public Component,
   // Protocol 4 room completion: HA matches its accepted sequence to the result
   // of the original burst. Repeats never change the recorded outcome.
   bool original_command_active() const { return command_active() && !tx_is_repeat_; }
-  uint32_t command_sequence() const { return command_sequence_; }
-  uint32_t completed_sequence() const { return completed_sequence_; }
-  std::string command_result() const { return command_result_; }
+  uint32_t command_sequence() const { return command_record_.sequence(); }
+  uint32_t completed_sequence() const { return command_record_.completed_sequence(); }
+  std::string command_request_id() const { return command_record_.request_id(); }
+  std::string command_result() const { return command_record_.result(); }
   uint32_t command_expected_ms() const { return tx_total_ticks_ * 55U; }
   bool command_success() const { return command_success_; }
   uint32_t relayed_count() const { return relayed_count_; }
@@ -215,9 +217,7 @@ class NormanRfMonitor : public Component,
   uint32_t tx_deadline_ms_{6500};
   bool tx_is_repeat_{false};
   uint8_t tx_power_level_{0};
-  uint32_t command_sequence_{0};
-  uint32_t completed_sequence_{0};
-  std::string command_result_{"none_since_boot"};
+  CommandRecord command_record_;
   uint32_t tx_started_ms_{0};
   uint32_t tx_last_finished_ms_{0};
   bool tx_has_finished_{false};

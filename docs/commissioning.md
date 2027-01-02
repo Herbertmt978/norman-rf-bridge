@@ -99,6 +99,12 @@ states uncertain. HA does not retry the action. Firmware 0.10.0 can schedule
 additional identical bursts after successful local transmission, as described below;
 a transmitter failure cancels them.
 
+From firmware 0.12.3 the object can also hold a `request_id`: 1 to 32 lower-case
+letters and digits, chosen by the caller and different for every command. See
+[request IDs](diagnostics.md#request-ids-0123-experimental). Earlier firmware
+rejects a command with any extra key, so send one only to a bridge whose
+`rf_targets_status` has `command_request_id`.
+
 The optional encrypted-API key is read only from `ESPHOME_NOISE_PSK`. The current
 bench image is unencrypted; this option supports a later owner-secured build.
 
